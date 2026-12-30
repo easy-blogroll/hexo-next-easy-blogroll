@@ -1,0 +1,42 @@
+{
+  "form": {
+    "title": "友链申请",
+    "submit": "提交申请",
+    "siteName": "网站名称",
+    "siteDescription": "网站简介",
+    "siteUrl": "网站地址",
+    "faviconUrl": "Favicon 地址",
+    "enableJavaScript": "提交友链申请需要 JavaScript 支持。请在浏览器中启用 JavaScript，然后刷新页面。"
+  },
+  "captcha": {
+    "loading": "正在加载验证组件。",
+    "loadFailed": "验证码加载失败，请检查网络后刷新页面。",
+    "initFailed": "验证码初始化失败，请刷新页面。"
+  },
+  "submission": {
+    "success": "友链申请已提交，等待审核。",
+    "failed": "提交友链申请失败，请重试。",
+    "networkError": "无法连接提交服务，请检查网络后重试。",
+    "delimiter": "所有字段均不得包含友链分隔符 %s。",
+    "linkgridFormat": "这些信息无法显示在此友链列表中，请修改文字或更换地址后重试。",
+    "verification": "验证码",
+    "required": "请填写{field}。",
+    "invalidType": "请在{field}中输入文本。",
+    "invalidUnicode": "请在{field}中输入有效字符。",
+    "lineBreak": "{field}不能换行。",
+    "invalidFormat": "请检查{field}的格式。",
+    "invalidHttpsUrl": "请为{field}填写不含用户名或密码的 HTTPS 地址。",
+    "tooShort": "{field}至少需要 {min} 个字符。",
+    "tooLong": "{field}最多可输入 {max} 个字符。",
+    "tooManyBytes": "{field}太长，请使用不超过 {max} 字节的地址。",
+    "outOfRange": "{field}必须介于 {min} 和 {max} 之间。",
+    "invalidTurnstile": "验证失败，请重新验证后重试。",
+    "turnstileUnavailable": "验证服务暂时不可用，请稍后重试。",
+    "duplicate": "此网站地址已提交过申请。",
+    "rateLimited": "尝试次数过多，请稍后重试。"
+  },
+  "logs": {
+    "turnstileError": "[blogroll] Turnstile 错误：%s",
+    "turnstileInitFailed": "Turnstile 初始化失败。"
+  }
+}
