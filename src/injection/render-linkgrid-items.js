@@ -8,6 +8,7 @@ const {resolveLinkgridOptions} = require('./linkgrid-options');
 const LINE_BREAK = /[\r\n\u2028\u2029]/u;
 const URL_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 const URL_AUTHORITY = /^[\\/]{2}/;
+// eslint-disable-next-line no-control-regex -- Reject control characters in submitted or generated fields.
 const URL_CONTROL_CHARACTER = /[\u0000-\u001f\u007f]/u;
 
 function readText(value, fieldName, {optional = false} = {}) {

@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const {encodeAttribute} = require('../src/helpers');
 
 test('encodes HTML metacharacters and template braces, including repeated occurrences', () => {
-  const input = `&<>"'{} &<>"'{}`;
+  const input = '&<>"\'{} &<>"\'{}';
   const encoded = '&#38;&#60;&#62;&#34;&#39;&#123;&#125;';
 
   assert.equal(encodeAttribute(input), encoded + ' ' + encoded);

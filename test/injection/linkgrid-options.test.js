@@ -19,122 +19,122 @@ function createParser(t) {
 
 const cases = [
   [
-    "defaults",
-    "",
-    []
+    'defaults',
+    '',
+    [],
   ],
   [
-    "image only",
-    " /img.gif",
+    'image only',
+    ' /img.gif',
     [
-      "/img.gif"
-    ]
+      '/img.gif',
+    ],
   ],
   [
-    "comma and comment",
-    " /img.gif , #",
+    'comma and comment',
+    ' /img.gif , #',
     [
-      "/img.gif",
-      ",",
-      "#"
-    ]
+      '/img.gif',
+      ',',
+      '#',
+    ],
   ],
   [
-    "quoted image and delimiter",
-    " \"/images/a b.gif\" \"::\" \"#\"",
+    'quoted image and delimiter',
+    ' "/images/a b.gif" "::" "#"',
     [
-      "/images/a b.gif",
-      "::",
-      "#"
-    ]
+      '/images/a b.gif',
+      '::',
+      '#',
+    ],
   ],
   [
-    "single quotes",
+    'single quotes',
     " '/images/a b.gif' ',' '#'",
     [
-      "/images/a b.gif",
-      ",",
-      "#"
-    ]
+      '/images/a b.gif',
+      ',',
+      '#',
+    ],
   ],
   [
-    "escaped quote",
-    " \"/images/a\\\"b.gif\" \",\" \"#\"",
+    'escaped quote',
+    ' "/images/a\\"b.gif" "," "#"',
     [
-      "/images/a\"b.gif",
-      ",",
-      "#"
-    ]
+      '/images/a"b.gif',
+      ',',
+      '#',
+    ],
   ],
   [
-    "escaped backslash",
-    " \"/images/a\\\\b.gif\" \",\" \"#\"",
+    'escaped backslash',
+    ' "/images/a\\\\b.gif" "," "#"',
     [
-      "/images/a\\b.gif",
-      ",",
-      "#"
-    ]
+      '/images/a\\b.gif',
+      ',',
+      '#',
+    ],
   ],
   [
-    "empty image",
-    " \"\" \",\"",
+    'empty image',
+    ' "" ","',
     [
-      ","
-    ]
+      ',',
+    ],
   ],
   [
-    "empty delimiter token",
-    " /img.gif \"\" \"#\"",
+    'empty delimiter token',
+    ' /img.gif "" "#"',
     [
-      "/img.gif",
-      "#"
-    ]
+      '/img.gif',
+      '#',
+    ],
   ],
   [
-    "blank delimiter",
-    " /img.gif \" \" \"#\"",
+    'blank delimiter',
+    ' /img.gif " " "#"',
     [
-      "/img.gif",
-      "",
-      "#"
-    ]
+      '/img.gif',
+      '',
+      '#',
+    ],
   ],
   [
-    "blank comment",
-    " /img.gif \",\" \" \"",
+    'blank comment',
+    ' /img.gif "," " "',
     [
-      "/img.gif",
-      ",",
-      ""
-    ]
+      '/img.gif',
+      ',',
+      '',
+    ],
   ],
   [
-    "spaces in delimiter",
-    " /img.gif \"a a\" \"##\"",
+    'spaces in delimiter',
+    ' /img.gif "a a" "##"',
     [
-      "/img.gif",
-      "a a",
-      "##"
-    ]
+      '/img.gif',
+      'a a',
+      '##',
+    ],
   ],
   [
-    "closing delimiter in argument",
-    " /img.gif \"%}\" \"#\"",
+    'closing delimiter in argument',
+    ' /img.gif "%}" "#"',
     [
-      "/img.gif",
-      "%}",
-      "#"
-    ]
+      '/img.gif',
+      '%}',
+      '#',
+    ],
   ],
   [
-    "literal template expression",
-    " \"{{ must_not_run() }}\" \",\" \"#\"",
+    'literal template expression',
+    ' "{{ must_not_run() }}" "," "#"',
     [
-      "{{ must_not_run() }}",
-      ",",
-      "#"
-    ]
-  ]
+      '{{ must_not_run() }}',
+      ',',
+      '#',
+    ],
+  ],
 ];
 
 for (const name of ['linkgrid', 'lg']) {

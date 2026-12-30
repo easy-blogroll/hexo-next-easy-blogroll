@@ -67,9 +67,13 @@ Use pnpm 12.21.0 from the plugin repository root.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm test
+pnpm lint
+pnpm test:coverage
 pnpm pack
 ```
+
+Use `pnpm format` to fix layout issues and `pnpm test` to run tests without coverage.
+CI requires 80% aggregate branch coverage across plugin modules loaded by the tests. Node.js 24 omits files that never load.
 
 The suite uses jsdom for the browser form and [Hexo lifecycle tests](test/integration/lifecycle.test.js) for NexT generation and incremental builds. Tests run without a live server. The pnpm configuration supplies the missing `css` dependency for NexT 8.29.1.
 

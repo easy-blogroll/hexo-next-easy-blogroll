@@ -15,7 +15,7 @@ const ENABLED_CONFIG = {
   blogrollPage: 'friends',
   serverURL: 'https://api.example.com',
   turnstileSiteKey: '1x00000000000000000000AA',
-  lang: 'zh-hans'
+  lang: 'zh-hans',
 };
 
 function createHexo(config = ENABLED_CONFIG) {

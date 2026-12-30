@@ -7,6 +7,7 @@ function initBlogrollClient(encodeAttribute, formatLinkgridRow) {
 
   const widgets = new Map();
   const LINE_BREAK = /[\r\n\u2028\u2029]/;
+  // eslint-disable-next-line no-control-regex -- Reject control characters in submitted or generated fields.
   const INVALID_UNICODE = /[\u0000\uD800-\uDFFF]/u;
   const MAX_URL_BYTES = 2048;
   let sdkLoadFailed = false;

@@ -23,7 +23,8 @@ jobs:
           node-version: '^24.22.1'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: pnpm lint
+      - run: pnpm test:coverage
       - run: pnpm pack --pack-destination "$RUNNER_TEMP"
       - name: Publish the tested package
         run: |

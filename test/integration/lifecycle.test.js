@@ -784,97 +784,97 @@ function renderedRecords(t, content) {
 
 const parameterCases = [
   [
-    "both quote characters",
+    'both quote characters',
     " \"/images/a\\\"b'c.gif\" \",\" \"#\"",
-    ",",
-    "#",
-    "#Generated Blog",
-    "Description"
+    ',',
+    '#',
+    '#Generated Blog',
+    'Description',
   ],
   [
-    "blank comment",
-    " /img.gif \",\" \" \"",
-    ",",
-    "",
-    "%Generated Blog",
-    "Description"
+    'blank comment',
+    ' /img.gif "," " "',
+    ',',
+    '',
+    '%Generated Blog',
+    'Description',
   ],
   [
-    "defaults",
-    "",
-    "|",
-    "%",
-    "%Generated Blog",
-    "Generated description"
+    'defaults',
+    '',
+    '|',
+    '%',
+    '%Generated Blog',
+    'Generated description',
   ],
   [
-    "image only",
-    " /img.gif",
-    "|",
-    "%",
-    "%Generated Blog",
-    "Generated description"
+    'image only',
+    ' /img.gif',
+    '|',
+    '%',
+    '%Generated Blog',
+    'Generated description',
   ],
   [
-    "comma and comment",
-    " /img.gif , #",
-    ",",
-    "#",
-    "#Generated | Blog",
-    "Description | detail"
+    'comma and comment',
+    ' /img.gif , #',
+    ',',
+    '#',
+    '#Generated | Blog',
+    'Description | detail',
   ],
   [
-    "quoted multi-character delimiter",
-    " \"/images/a b.gif\" \"::\" \"#\"",
-    "::",
-    "#",
-    "#Generated | Blog",
-    "Description | detail"
+    'quoted multi-character delimiter',
+    ' "/images/a b.gif" "::" "#"',
+    '::',
+    '#',
+    '#Generated | Blog',
+    'Description | detail',
   ],
   [
-    "escaped quote",
-    " \"/images/a\\\"b.gif\" \",\" \"#\"",
-    ",",
-    "#",
-    "#Generated Blog",
-    "Description"
+    'escaped quote',
+    ' "/images/a\\"b.gif" "," "#"',
+    ',',
+    '#',
+    '#Generated Blog',
+    'Description',
   ],
   [
-    "empty image token",
-    " \"\" \",\"",
-    "|",
-    "%",
-    "Generated Blog",
-    "Description"
+    'empty image token',
+    ' "" ","',
+    '|',
+    '%',
+    'Generated Blog',
+    'Description',
   ],
   [
-    "empty delimiter token",
-    " /img.gif \"\" \"#\"",
-    "#",
-    "%",
-    "Generated Blog",
-    "Description"
+    'empty delimiter token',
+    ' /img.gif "" "#"',
+    '#',
+    '%',
+    'Generated Blog',
+    'Description',
   ],
   [
-    "delimiter containing spaces",
-    " /img.gif \"a a\" \"##\"",
-    "a a",
-    "##",
-    "##Generated Blog",
-    "Description"
+    'delimiter containing spaces',
+    ' /img.gif "a a" "##"',
+    'a a',
+    '##',
+    '##Generated Blog',
+    'Description',
   ],
   [
-    "closing tag delimiter literal",
-    " /img.gif \"%}\" \"#\"",
-    "%}",
-    "#",
-    "#Generated Blog",
-    "Description"
-  ]
+    'closing tag delimiter literal',
+    ' /img.gif "%}" "#"',
+    '%}',
+    '#',
+    '#Generated Blog',
+    'Description',
+  ],
 ];
 
 for (const name of ['linkgrid', 'lg']) {
-  for (const [label, args, delimiter, comment, siteName, siteDescription] of parameterCases) {
+  for (const [label, args, delimiter, , siteName, siteDescription] of parameterCases) {
     test('renders all four fields with ' + name + ': ' + label, async t => {
       const record = {
         ...createLink(siteName),

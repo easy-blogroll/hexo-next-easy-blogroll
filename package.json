@@ -23,7 +23,10 @@
     "url": "https://github.com/easy-blogroll/hexo-next-easy-blogroll/issues"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-branches=80 --test-coverage-include=\"index.js\" --test-coverage-include=\"src/**/*.js\"",
+    "lint": "eslint . --max-warnings=0",
+    "format": "eslint . --fix --fix-type layout"
   },
   "publishConfig": {
     "access": "public"
@@ -37,7 +40,12 @@
     "hexo-i18n": "^2.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.1.2",
     "@types/hexo": "^7.0.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-unicorn": "81.0.2",
+    "globals": "17.15.1",
     "hexo": ">=7",
     "hexo-renderer-marked": "^7.0.1",
     "hexo-theme-next": "^8.29.1",
