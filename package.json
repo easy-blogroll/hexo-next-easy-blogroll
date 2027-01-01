@@ -1,5 +1,5 @@
 {
-  "name": "@boris1993/hexo-next-easy-blogroll",
+  "name": "@easy-blogroll/hexo-next-easy-blogroll",
   "version": "0.0.1",
   "description": "Easy Blogroll for the Hexo NexT theme lets visitors submit links and adds approved links to the linkgrid during site generation.",
   "author": "boris1993",

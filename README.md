@@ -20,7 +20,7 @@ From the Hexo site directory, add the local checkout. Replace the path with the 
 pnpm add /path/to/hexo-next-easy-blogroll
 ```
 
-Once the package is published to npm, you can install it directly with `pnpm add @boris1993/hexo-next-easy-blogroll`.
+Once the package is published to npm, you can install it directly with `pnpm add @easy-blogroll/hexo-next-easy-blogroll`.
 
 In `_config.next.yml`, enable the plugin and enter the server origin and the widget's public site key.
 
@@ -89,9 +89,9 @@ On pushes to `master`, [release-please](https://github.com/googleapis/release-pl
    ```sh
    output=$(mktemp -d)
    pnpm pack --pack-destination "$output"
-   (cd "$output" && npm publish ./boris1993-hexo-next-easy-blogroll-0.0.1.tgz --access public --registry=https://registry.npmjs.org)
+   (cd "$output" && npm publish ./easy-blogroll-hexo-next-easy-blogroll-0.0.1.tgz --access public --registry=https://registry.npmjs.org)
    ```
 
-3. In the [npm trusted publisher settings](https://docs.npmjs.com/trusted-publishers/) for `@boris1993/hexo-next-easy-blogroll`, select GitHub Actions, owner `easy-blogroll`, repository `hexo-next-easy-blogroll` and workflow `publish.yml`. Leave the environment blank and allow `npm publish`. Merge the release PR and ensure the first automated publish succeeds within two days of setup. If the configuration expires, delete it and create it again before retrying.
+3. In the [npm trusted publisher settings](https://docs.npmjs.com/trusted-publishers/) for `@easy-blogroll/hexo-next-easy-blogroll`, select GitHub Actions, owner `easy-blogroll`, repository `hexo-next-easy-blogroll` and workflow `publish.yml`. Leave the environment blank and allow `npm publish`. Merge the release PR and ensure the first automated publish succeeds within two days of setup. If the configuration expires, delete it and create it again before retrying.
 
 If publishing fails after GitHub creates the release, check that the version is missing from npm, fix the publishing configuration and run **Publish to npm** manually on `master`. This retries the latest GitHub Release. Changes to package files require a new release.

@@ -66,4 +66,4 @@ jobs:
       - name: Publish the tested package
         run: |
           cd "$RUNNER_TEMP"
-          npm publish ./boris1993-hexo-next-easy-blogroll-*.tgz --access public --registry=https://registry.npmjs.org
+          npm publish ./easy-blogroll-hexo-next-easy-blogroll-*.tgz --access public --registry=https://registry.npmjs.org
