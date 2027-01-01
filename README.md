@@ -79,7 +79,7 @@ The suite uses jsdom for the browser form and [Hexo lifecycle tests](test/integr
 
 ## Publishing
 
-On pushes to `master`, [release-please](https://github.com/googleapis/release-please-action) uses Conventional Commits such as `fix:` and `feat:` to open or update a release PR. Review the version and changelog, then merge the PR to create a GitHub Release and a `vX.Y.Z` tag. **Publish to npm** checks out that tag, verifies the package version, runs lint and coverage tests, and publishes the packed tarball to npmjs.com.
+On pushes to `master`, [release-please](https://github.com/googleapis/release-please-action) uses Conventional Commits such as `fix:` and `feat:` to open or update a release PR. Review the version and changelog, then merge the PR to create a GitHub Release and a `vX.Y.Z` tag. **Publish to npm and GitHub Packages** checks out that tag, verifies the package version, runs lint and coverage tests, and publishes the same tarball to npmjs.com and GitHub Packages in separate jobs.
 
 ### One-time setup
 
@@ -92,6 +92,10 @@ On pushes to `master`, [release-please](https://github.com/googleapis/release-pl
    (cd "$output" && npm publish ./easy-blogroll-hexo-next-easy-blogroll-0.0.1.tgz --access public --registry=https://registry.npmjs.org)
    ```
 
-3. In the [npm trusted publisher settings](https://docs.npmjs.com/trusted-publishers/) for `@easy-blogroll/hexo-next-easy-blogroll`, select GitHub Actions, owner `easy-blogroll`, repository `hexo-next-easy-blogroll` and workflow `publish.yml`. Leave the environment blank and allow `npm publish`. Merge the release PR and ensure the first automated publish succeeds within two days of setup. If the configuration expires, delete it and create it again before retrying.
+3. Allow the repository to create packages in the `easy-blogroll` GitHub organization. The workflow uses the built-in `GITHUB_TOKEN` with `packages: write`. After the first release, check the [GitHub package visibility](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). New packages default to private. GitHub Packages requires authentication even for public packages.
 
-If publishing fails after GitHub creates the release, check that the version is missing from npm, fix the publishing configuration and run **Publish to npm** manually on `master`. This retries the latest GitHub Release. Changes to package files require a new release.
+4. In the [npm trusted publisher settings](https://docs.npmjs.com/trusted-publishers/) for `@easy-blogroll/hexo-next-easy-blogroll`, select GitHub Actions, owner `easy-blogroll`, repository `hexo-next-easy-blogroll` and workflow `publish.yml`. Leave the environment blank and allow `npm publish`. Merge the release PR and ensure the first automated publish succeeds within two days of setup. If the configuration expires, delete it and create it again before retrying.
+
+### Retry a failed publish
+
+Re-run the failed job to reuse the tested tarball. If the artifact has expired, check which registry is missing the version, then run **Publish to npm and GitHub Packages** manually on `master`. Select `npmjs` or `github` to rebuild the latest GitHub Release and publish only to that registry. Changes to package files require a new release.

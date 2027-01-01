@@ -1,9 +1,17 @@
-name: Publish to npm
+name: Publish to npm and GitHub Packages
 
 on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      registry:
+        description: Registry to retry for the latest GitHub Release
+        type: choice
+        required: true
+        options:
+          - npmjs
+          - github
 
 permissions:
   contents: read
@@ -35,14 +43,10 @@ jobs:
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-  publish:
+  package:
     needs: release
     if: needs.release.outputs.tag != ''
-    concurrency: publish-npm
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -63,7 +67,46 @@ jobs:
       - run: pnpm lint
       - run: pnpm test:coverage
       - run: pnpm pack --pack-destination "$RUNNER_TEMP"
-      - name: Publish the tested package
-        run: |
-          cd "$RUNNER_TEMP"
-          npm publish ./easy-blogroll-hexo-next-easy-blogroll-*.tgz --access public --registry=https://registry.npmjs.org
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plugin
+          path: ${{ runner.temp }}/easy-blogroll-hexo-next-easy-blogroll-*.tgz
+          if-no-files-found: error
+
+  npmjs:
+    needs: package
+    if: github.event_name == 'push' || inputs.registry == 'npmjs'
+    runs-on: ubuntu-latest
+    concurrency: publish-npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '^24.22.1'
+      - uses: actions/download-artifact@v8
+        with:
+          name: plugin
+      - run: npm publish ./easy-blogroll-hexo-next-easy-blogroll-*.tgz --access public --registry=https://registry.npmjs.org
+
+  github-packages:
+    needs: package
+    if: github.event_name == 'push' || inputs.registry == 'github'
+    runs-on: ubuntu-latest
+    concurrency: publish-github-packages
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '^24.22.1'
+          registry-url: https://npm.pkg.github.com
+          scope: '@easy-blogroll'
+      - uses: actions/download-artifact@v8
+        with:
+          name: plugin
+      - run: npm publish ./easy-blogroll-hexo-next-easy-blogroll-*.tgz --registry=https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
