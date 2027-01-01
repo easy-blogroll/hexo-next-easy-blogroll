@@ -79,7 +79,19 @@ The suite uses jsdom for the browser form and [Hexo lifecycle tests](test/integr
 
 ## Publishing
 
-For the first release, an authorized maintainer can run `pnpm pack --pack-destination /path/to/output`, switch to that directory outside the repository, and run `npm publish ./boris1993-hexo-next-easy-blogroll-0.0.1.tgz --access public` with npm authentication. Use the filename printed by pnpm for the chosen version.
+On pushes to `master`, [release-please](https://github.com/googleapis/release-please-action) uses Conventional Commits such as `fix:` and `feat:` to open or update a release PR. Review the version and changelog, then merge the PR to create a GitHub Release and a `vX.Y.Z` tag. **Publish to npm** checks out that tag, verifies the package version, runs lint and coverage tests, and publishes the packed tarball to npmjs.com.
 
+### One-time setup
 
-Configure an [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `@boris1993/hexo-next-easy-blogroll` with GitHub owner `easy-blogroll`, repository `hexo-next-easy-blogroll` and workflow filename `publish.yml`. Commit an unused package version to `master`, then run **Publish to npm** manually from that branch. The workflow runs the tests before publishing the package.
+1. In GitHub Actions settings, allow GitHub Actions to create pull requests. If release PRs need to trigger other workflows, set the `RELEASE_PLEASE_TOKEN` Actions secret to a repository token with write access to contents, issues and pull requests. Otherwise the workflow uses `GITHUB_TOKEN`.
+2. Before merging the first release PR, publish the baseline `0.0.1` once from a clean checkout of `master` after running the development checks. The [npm trusted publisher setup](https://docs.npmjs.com/cli/v12/commands/npm-trust/) requires an existing package. Sign in to npm as an authorized maintainer and run the following commands.
+
+   ```sh
+   output=$(mktemp -d)
+   pnpm pack --pack-destination "$output"
+   (cd "$output" && npm publish ./boris1993-hexo-next-easy-blogroll-0.0.1.tgz --access public --registry=https://registry.npmjs.org)
+   ```
+
+3. In the [npm trusted publisher settings](https://docs.npmjs.com/trusted-publishers/) for `@boris1993/hexo-next-easy-blogroll`, select GitHub Actions, owner `easy-blogroll`, repository `hexo-next-easy-blogroll` and workflow `publish.yml`. Leave the environment blank and allow `npm publish`. Merge the release PR and ensure the first automated publish succeeds within two days of setup. If the configuration expires, delete it and create it again before retrying.
+
+If publishing fails after GitHub creates the release, check that the version is missing from npm, fix the publishing configuration and run **Publish to npm** manually on `master`. This retries the latest GitHub Release. Changes to package files require a new release.

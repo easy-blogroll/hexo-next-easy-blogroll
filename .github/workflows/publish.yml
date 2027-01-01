@@ -1,14 +1,44 @@
 name: Publish to npm
 
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  release:
+    if: github.repository == 'easy-blogroll/hexo-next-easy-blogroll' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    concurrency: release-please
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag_name || steps.retry.outputs.tag }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        if: github.event_name == 'push'
+        id: release
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+      - name: Retry the latest published release
+        if: github.event_name == 'workflow_dispatch'
+        id: retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
   publish:
-    if: github.ref == 'refs/heads/master'
+    needs: release
+    if: needs.release.outputs.tag != ''
+    concurrency: publish-npm
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -16,7 +46,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: refs/tags/${{ needs.release.outputs.tag }}
           persist-credentials: false
+      - name: Check release version
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$TAG" = "v$(node -p "require('./package.json').version")"
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -29,4 +66,4 @@ jobs:
       - name: Publish the tested package
         run: |
           cd "$RUNNER_TEMP"
-          npm publish ./boris1993-hexo-next-easy-blogroll-*.tgz --access public
+          npm publish ./boris1993-hexo-next-easy-blogroll-*.tgz --access public --registry=https://registry.npmjs.org
