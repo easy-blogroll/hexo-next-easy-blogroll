@@ -1,6 +1,6 @@
 {
   "name": "@boris1993/hexo-next-easy-blogroll",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Easy Blogroll for the Hexo NexT theme lets visitors submit links and adds approved links to the linkgrid during site generation.",
   "author": "boris1993",
   "license": "MIT",
